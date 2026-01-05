@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Ramp Theme */
+    --bg-page: #FDFDFD;
+    --bg-surface: #FFFFFF;
+    --bg-glass: rgba(255, 255, 255, 0.8);
+
+    --text-primary: #121212;
+    --text-secondary: #555555;
+
+    --border-light: #E5E5E5;
+    --border-dark: #1F1F1F;
+
+    /* Brand Colors */
+    --ramp-lime: #C3F027;
+    --ramp-dark: #010518;
+    --dare-green: #107e3e;
+    --dare-dark-green: #0a4d26;
+    /* Deep Navy/Black for footer */
+
+    --font-sans: var(--font-inter);
+    --font-mono: var(--font-jetbrains);
+  }
+
+  .dark {
+    --bg-page: #050505;
+    --bg-surface: #111111;
+    --bg-glass: rgba(5, 5, 5, 0.8);
+
+    --text-primary: #FFFFFF;
+    --text-secondary: #A1A1A1;
+
+    --border-light: #262626;
+    --border-dark: #E5E5E5;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    selection-background-color: var(--dare-green);
+    selection-color: #ffffff;
+  }
+}
+
+@theme {
+  --color-bg-page: var(--bg-page);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-glass: var(--bg-glass);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+
+  --color-border-light: var(--border-light);
+  --color-border-dark: var(--border-dark);
+
+  --color-ramp-lime: var(--ramp-lime);
+  --color-ramp-dark: var(--ramp-dark);
+  --color-dare-green: var(--dare-green);
+  --color-dare-dark-green: var(--dare-dark-green);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-scroll-fast: scroll 20s linear infinite;
+  --animate-scroll-slow: scroll 40s linear infinite;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Utilities */
+@utility container-tight {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@utility glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-light);
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
